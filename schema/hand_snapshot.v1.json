@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://allhands.local/schema/hand_snapshot.v1.json",
+  "title": "allhands.hand_snapshot.v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "units",
+    "side",
+    "sex",
+    "hand_length_m",
+    "dof_names",
+    "pose",
+    "pose_vector",
+    "joints",
+    "bones",
+    "collision",
+    "landmarks_21"
+  ],
+  "properties": {
+    "schema": { "const": "allhands.hand_snapshot.v1" },
+    "units": {
+      "type": "object",
+      "properties": {
+        "length": { "const": "m" },
+        "angle": { "const": "rad" }
+      }
+    },
+    "side": { "enum": ["left", "right"] },
+    "sex": { "enum": ["male", "female", "neutral"] },
+    "hand_length_m": { "type": "number", "exclusiveMinimum": 0 },
+    "scale": { "type": "number" },
+    "world_mirrored": { "type": "boolean" },
+    "dof_names": {
+      "type": "array",
+      "minItems": 27,
+      "maxItems": 27,
+      "items": { "type": "string" }
+    },
+    "pose_vector": {
+      "type": "array",
+      "minItems": 27,
+      "maxItems": 27,
+      "items": { "type": "number" }
+    },
+    "pose": { "type": "object", "additionalProperties": { "type": "number" } },
+    "joints": { "type": "object" },
+    "bones": { "type": "object" },
+    "collision": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "kind", "radius_m"],
+        "properties": {
+          "kind": { "enum": ["capsule", "sphere", "box"] }
+        }
+      }
+    },
+    "landmarks_21": {
+      "type": "object",
+      "required": ["order", "points_m"]
+    }
+  }
+}
